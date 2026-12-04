@@ -1,0 +1,220 @@
+@import "tailwindcss";
+
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+
+/* Tema escuro (padrão) */
+:root {
+  color-scheme: dark;
+  --background: #080b1d;
+  --foreground: #f5f3ee;
+  --brand-blue: #18267e;
+  --brand-orange: #e67817;
+
+  --ink: #ffffff;
+  --surface-0: #080b1d;
+  --surface-1: #0b1024;
+  --surface-2: #10152b;
+  --surface-input: #0b1022;
+  --surface-footer: #070916;
+  --hero-glow-blue: rgba(24, 38, 126, 0.35);
+  --hero-glow-orange: rgba(230, 120, 23, 0.12);
+  --grid-line: rgba(255, 255, 255, 0.12);
+
+  /* Logo no tema escuro: engrenagem e faixa brancas, letras azuis */
+  --logo-main: #ffffff;
+  --logo-contrast: #18267e;
+}
+
+/* Tema claro */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --background: #f4f5f9;
+  --foreground: #0d1330;
+
+  --ink: #0d1330;
+  --surface-0: #f4f5f9;
+  --surface-1: #e9ebf3;
+  --surface-2: #ffffff;
+  --surface-input: #f4f5f9;
+  --surface-footer: #dfe2ec;
+  --hero-glow-blue: rgba(24, 38, 126, 0.13);
+  --hero-glow-orange: rgba(230, 120, 23, 0.16);
+  --grid-line: rgba(13, 19, 48, 0.09);
+
+  /* Logo no tema claro: como o original (azul com letras brancas) */
+  --logo-main: #18267e;
+  --logo-contrast: #ffffff;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-ink: var(--ink);
+  --color-surface-0: var(--surface-0);
+  --color-surface-1: var(--surface-1);
+  --color-surface-2: var(--surface-2);
+  --color-surface-input: var(--surface-input);
+  --color-surface-footer: var(--surface-footer);
+  --color-brand-blue: var(--brand-blue);
+  --color-brand-orange: var(--brand-orange);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-heading);
+}
+
+html {
+  min-height: 100%;
+  background: var(--background);
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body), sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--brand-orange);
+  color: #080b1d;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:focus-within {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+[id] {
+  scroll-margin-top: 100px;
+}
+
+.hamburger-line {
+  position: absolute;
+  left: 13px;
+  width: 16px;
+  height: 1.5px;
+  border-radius: 999px;
+  background: currentColor;
+  transition: transform 220ms ease;
+}
+
+.service-card::before {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  content: "";
+  background: radial-gradient(
+    320px circle at var(--glow-x, 50%) var(--glow-y, 0),
+    rgba(230, 120, 23, 0.13),
+    transparent 62%
+  );
+  opacity: 0;
+  transition: opacity 240ms ease;
+}
+
+.service-card:hover::before {
+  opacity: 1;
+}
+
+.hamburger-line-top {
+  transform: translateY(-3px);
+}
+
+.hamburger-line-bottom {
+  transform: translateY(3px);
+}
+
+.hamburger-line-top.is-open {
+  transform: rotate(45deg);
+}
+
+.hamburger-line-bottom.is-open {
+  transform: rotate(-45deg);
+}
+
+.mobile-menu-closed {
+  display: none;
+}
+
+.mobile-menu-open {
+  display: block;
+  animation: menu-enter 180ms ease-out both;
+}
+
+.whatsapp-pulse {
+  animation: whatsapp-pulse 2.6s ease-in-out infinite;
+}
+
+@keyframes pst-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes menu-enter {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes word-enter {
+  from { opacity: 0; transform: translateY(0.3em); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes whatsapp-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.18); }
+  50% { box-shadow: 0 0 0 11px rgba(37, 211, 102, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .whatsapp-pulse,
+  .mobile-menu-open {
+    animation: none;
+  }
+}
+
+/* Laranja de texto um pouco mais escuro no tema claro, para manter contraste */
+:root[data-theme="light"] .text-brand-orange {
+  color: #c25c0a;
+}
+
+/* Transição suave só no momento da troca de tema */
+html.theme-transition,
+html.theme-transition *,
+html.theme-transition *::before,
+html.theme-transition *::after {
+  transition:
+    background-color 450ms ease,
+    border-color 450ms ease,
+    color 450ms ease,
+    fill 450ms ease !important;
+}
+
+/* Esconde o hero até a animação de entrada assumir (o script do layout remove sozinho em 4s) */
+html.intro-pending [data-hero] {
+  visibility: hidden;
+}
+
+/* Traços que se "desenham" (ícones dos serviços) */
+.draw-path {
+  stroke-dasharray: 1;
+}
+
+.split-line {
+  padding-bottom: 0.06em;
+}
