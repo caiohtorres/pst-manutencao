@@ -1,7 +1,7 @@
 import AboutSection from "@/components/about-section";
 import ApplianceMarquee from "@/components/appliance-marquee";
 import HeroMotion from "@/components/hero-motion";
-import GearVisual from "@/components/gear-visual";
+import WasherVisual from "@/components/washer-visual";
 import HowItWorksSection from "@/components/how-it-works";
 import MagneticLink from "@/components/magnetic-link";
 import RotatingAppliance from "@/components/rotating-appliance";
@@ -107,13 +107,7 @@ function HeroSection() {
         </div>
 
         <div className="relative mx-auto w-full max-w-[600px] lg:ml-auto">
-          <GearVisual />
-          <p className="absolute right-0 top-[8%] hidden text-[10px] uppercase tracking-[0.24em] text-ink/40 sm:block">
-            PST · 01
-          </p>
-          <p className="absolute bottom-[8%] right-[7%] hidden text-[10px] uppercase tracking-[0.24em] text-ink/40 sm:block">
-            Manutenção com cuidado
-          </p>
+          <WasherVisual />
         </div>
       </div>
     </section>

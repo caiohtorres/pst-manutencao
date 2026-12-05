@@ -13,7 +13,7 @@ export default function SiteFooter() {
       <ScrollGear teeth={20} turns={0.35} variant="solid" className="absolute -right-24 -top-16 size-80 text-brand-orange/[0.08]" />
       <div className="relative mx-auto flex max-w-7xl flex-col justify-between gap-8 border-b border-ink/10 pb-9 sm:flex-row sm:items-end">
         <div>
-          <BrandLogo variant="full" title="PST Manutenção" className="h-24 w-auto sm:h-28" />
+          <BrandLogo variant="full" title="PST Manutenção" className="h-24 w-48 sm:h-28 sm:w-56" />
           <p className="mt-4 text-xs text-ink/45">Manutenção e refrigeração · Lavras, MG</p>
         </div>
         <div className="flex flex-wrap gap-x-6 gap-y-3 text-xs text-ink/55">
@@ -23,11 +23,6 @@ export default function SiteFooter() {
           <a href={SITE.instagram} target="_blank" rel="noreferrer" className="hover:text-brand-orange">
             Instagram
           </a>
-          {SITE.contact.email && (
-            <a href={`mailto:${SITE.contact.email}`} className="hover:text-brand-orange">
-              E-mail
-            </a>
-          )}
         </div>
       </div>
       <div className="relative mx-auto flex max-w-7xl flex-col justify-between gap-3 pt-5 text-[10px] text-ink/30 sm:flex-row">

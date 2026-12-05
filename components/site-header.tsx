@@ -62,7 +62,8 @@ export default function SiteHeader() {
     event.preventDefault();
     setMenuOpen(false);
 
-    const target = document.getElementById(id);
+    const section = document.getElementById(id);
+    const target = section?.querySelector<HTMLElement>("h1, h2") ?? section;
     if (!target) return;
 
     const reducedMotion = window.matchMedia(
@@ -70,7 +71,7 @@ export default function SiteHeader() {
     ).matches;
 
     if (lenis && !reducedMotion) {
-      lenis.scrollTo(target, { offset: -96, duration: 1.05 });
+      lenis.scrollTo(target, { offset: -112, duration: 1.05 });
     } else {
       target.scrollIntoView({
         behavior: reducedMotion ? "instant" : "smooth",
@@ -92,7 +93,7 @@ export default function SiteHeader() {
           aria-label={`${SITE.brand} — início`}
           className="flex shrink-0 items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-orange"
         >
-          <BrandLogo variant="header" title="" className="h-11 w-auto sm:h-[52px]" />
+          <BrandLogo variant="header" title="" className="h-11 w-[88px] sm:h-[52px] sm:w-[104px]" />
         </a>
 
         <nav aria-label="Navegação principal" className="hidden items-center gap-5 lg:flex">

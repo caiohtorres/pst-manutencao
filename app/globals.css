@@ -46,6 +46,23 @@
   --logo-contrast: #ffffff;
 }
 
+.brand-logo-light,
+.brand-logo-dark {
+  display: block;
+}
+
+:root:not([data-theme="light"]) .brand-logo-light {
+  display: none;
+}
+
+:root:not([data-theme="light"]) .brand-logo-dark {
+  display: block;
+}
+
+:root[data-theme="light"] .brand-logo-dark {
+  display: none;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -100,7 +117,7 @@ html {
 }
 
 [id] {
-  scroll-margin-top: 100px;
+  scroll-margin-top: 112px;
 }
 
 .hamburger-line {

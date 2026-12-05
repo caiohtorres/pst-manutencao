@@ -20,6 +20,9 @@ export const metadata: Metadata = {
   title: "Conserto de máquina de lavar em Lavras MG | PST Manutenção e Refrigeração",
   description:
     "Conserto de máquina de lavar em Lavras MG, tanquinho, micro-ondas, geladeira, freezer e purificador de água. Atendimento com Pablo Torres, técnico em Eletrotécnica.",
+  icons: {
+    icon: "/images/icone-pag.png",
+  },
 };
 
 export default function RootLayout({
@@ -38,7 +41,7 @@ export default function RootLayout({
         {/* Aplica o tema salvo antes da pintura, para não piscar */}
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body>
+      <body suppressHydrationWarning>
         <MotionProvider>{children}</MotionProvider>
       </body>
     </html>

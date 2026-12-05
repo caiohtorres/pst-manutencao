@@ -3,7 +3,6 @@ export const SITE = {
   instagram: "https://www.instagram.com/pstmanutencao/",
   contact: {
     whatsappNumber: "5535998114760",
-    email: "",
     city: "Lavras",
     state: "MG",
   },
@@ -99,37 +98,8 @@ export const SITE = {
       ],
     },
   ],
-  works: [
-    {
-      id: "lavadora-higienizacao",
-      src: "",
-      alt: "Foto de lavadora higienizada — adicione sua foto em public/images/trabalhos/",
-      caption: "Higienização de lavadora",
-      category: "Higienização",
-    },
-    {
-      id: "reparo-lavadora",
-      src: "",
-      alt: "Foto de reparo de lavadora — adicione sua foto em public/images/trabalhos/",
-      caption: "Reparo de lavadora",
-      category: "Lavadora",
-    },
-    {
-      id: "geladeira",
-      src: "",
-      alt: "Foto de manutenção de geladeira — adicione sua foto em public/images/trabalhos/",
-      caption: "Manutenção de geladeira",
-      category: "Refrigeração",
-    },
-    {
-      id: "micro-ondas",
-      src: "",
-      alt: "Foto de manutenção de micro-ondas — adicione sua foto em public/images/trabalhos/",
-      caption: "Manutenção de micro-ondas",
-      category: "Micro-ondas",
-    },
-  ],
   beforeAfter: {
+    showcaseSrc: "/images/trabalhos/cuba-lavadora-antes-depois.png",
     beforeSrc: "",
     afterSrc: "",
     beforeAlt: "Interior de lavadora antes da higienização",
@@ -158,9 +128,6 @@ export const SITE = {
       { value: 6, prefix: "0", suffix: "", label: "frentes de serviço" },
       { value: 35, prefix: "", suffix: "", label: "DDD de Lavras" },
     ],
-  },
-  email: {
-    subjectPrefix: "Pedido de serviço — PST Manutenção",
   },
 } as const;
 

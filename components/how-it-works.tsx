@@ -16,13 +16,13 @@ const steps = [
   },
   {
     number: "02",
-    title: "Converse sobre o orçamento",
+    title: "Conversem sobre o problema",
     description: "O Pablo entende o caso e explica a avaliação e as opções para o reparo.",
   },
   {
     number: "03",
     title: "Combine o atendimento",
-    description: "Com o orçamento alinhado, vocês combinam como seguir com o serviço em Lavras.",
+    description: "Com o problema mapeado, vocês combinam como seguir com o serviço em Lavras.",
   },
 ];
 

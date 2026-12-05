@@ -128,17 +128,6 @@ function ServiceCard({
         {service.description}
       </span>
 
-      <span className="mt-5 flex flex-wrap gap-2">
-        {service.items.slice(0, 2).map((item) => (
-          <span
-            key={item}
-            className="rounded-full border border-ink/10 px-3 py-1.5 text-[10px] text-ink/55"
-          >
-            {item.split(" ").slice(0, 3).join(" ")}
-          </span>
-        ))}
-      </span>
-
       <span className="mt-auto flex items-center justify-between border-t border-ink/10 pt-5 text-xs text-ink/60">
         Ver detalhes
         <span className="grid size-9 place-items-center rounded-full border border-brand-orange/30 text-brand-orange transition group-hover:bg-brand-orange group-hover:text-[#11111a]">

@@ -8,7 +8,7 @@ gsap.registerPlugin(SplitText, useGSAP);
 
 /**
  * Entrada do hero: linhas do título sobem por trás de uma máscara,
- * o resto entra em sequência e a engrenagem "encaixa" girando.
+ * o resto entra em sequência e a ilustração da lavadora aparece.
  * Não renderiza nada; age sobre os elementos marcados com data-hero.
  */
 export default function HeroMotion() {
@@ -48,7 +48,7 @@ export default function HeroMotion() {
       if (visual) {
         timeline.fromTo(
           visual,
-          { autoAlpha: 0, scale: 0.82, rotation: -25 },
+          { autoAlpha: 0, scale: 0.86 },
           { autoAlpha: 1, scale: 1, rotation: 0, duration: 1.6, ease: "expo.out" },
           0.2,
         );

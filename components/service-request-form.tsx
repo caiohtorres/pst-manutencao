@@ -3,9 +3,9 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useLenis } from "lenis/react";
 import { SITE } from "@/src/data/site";
-import ScrollGear from "@/components/scroll-gear";
+import FridgeScrollVisual from "@/components/fridge-scroll-visual";
 
-type FormState = "idle" | "sending" | "success" | "error";
+type FormState = "idle" | "success" | "error";
 
 export default function ServiceRequestForm() {
   const lenis = useLenis();
@@ -13,7 +13,7 @@ export default function ServiceRequestForm() {
   const [appliance, setAppliance] = useState("");
   const [state, setState] = useState<FormState>("idle");
   const [message, setMessage] = useState("");
-  const [whatsappFallback, setWhatsappFallback] = useState("");
+  const [whatsappLink, setWhatsappLink] = useState("");
 
   useEffect(() => {
     function onServiceSelected(event: Event) {
@@ -24,15 +24,16 @@ export default function ServiceRequestForm() {
 
       const section = document.getElementById("orcamento");
       if (!section) return;
+      const target = document.getElementById("request-title") ?? section;
 
       const reducedMotion = window.matchMedia(
         "(prefers-reduced-motion: reduce)",
       ).matches;
 
       if (lenis && !reducedMotion) {
-        lenis.scrollTo(section, { offset: -96, duration: 1 });
+        lenis.scrollTo(target, { offset: -112, duration: 1 });
       } else {
-        section.scrollIntoView({
+        target.scrollIntoView({
           behavior: reducedMotion ? "auto" : "smooth",
           block: "start",
         });
@@ -45,13 +46,13 @@ export default function ServiceRequestForm() {
     return () => window.removeEventListener("service:select", onServiceSelected);
   }, [lenis]);
 
-  async function submit(event: FormEvent<HTMLFormElement>) {
+  function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!formRef.current) return;
 
-    setState("sending");
+    setState("idle");
     setMessage("");
-    setWhatsappFallback("");
+    setWhatsappLink("");
 
     const formData = new FormData(formRef.current);
     const payload = {
@@ -59,47 +60,30 @@ export default function ServiceRequestForm() {
       phone: String(formData.get("phone") ?? ""),
       appliance: String(formData.get("appliance") ?? ""),
       description: String(formData.get("description") ?? ""),
-      website: String(formData.get("website") ?? ""),
     };
 
-    try {
-      const response = await fetch("/api/service-request", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
+    const selectedService = SITE.services.find((service) => service.id === payload.appliance);
+    const whatsappText = [
+      "Olá, Pablo! Gostaria de solicitar um orçamento.",
+      "",
+      `Nome: ${payload.name}`,
+      `Telefone: ${payload.phone}`,
+      `Aparelho: ${selectedService?.title ?? payload.appliance}`,
+      "",
+      "Descrição do problema:",
+      payload.description,
+    ].join("\n");
+    const link = `https://wa.me/${SITE.contact.whatsappNumber}?text=${encodeURIComponent(whatsappText)}`;
+    setWhatsappLink(link);
 
-      const result = (await response.json()) as { message?: string; error?: string };
-
-      if (!response.ok) {
-        throw new Error(result.error || "Não foi possível enviar seu pedido.");
-      }
-
+    const whatsappWindow = window.open(link, "_blank");
+    if (whatsappWindow) {
+      whatsappWindow.opener = null;
       setState("success");
-      setMessage(result.message || "Pedido enviado. Em breve entraremos em contato.");
-      formRef.current.reset();
-      setAppliance("");
-    } catch (error) {
+      setMessage("Pedido preparado. Confira os dados e toque em enviar na conversa do WhatsApp.");
+    } else {
       setState("error");
-      const selectedService = SITE.services.find((service) => service.id === payload.appliance);
-      const whatsappText = [
-        "Olá, Pablo! Gostaria de solicitar um orçamento.",
-        "",
-        `Nome: ${payload.name}`,
-        `Telefone: ${payload.phone}`,
-        `Aparelho: ${selectedService?.title ?? payload.appliance}`,
-        "",
-        "Descrição do problema:",
-        payload.description,
-      ].join("\n");
-      setWhatsappFallback(
-        `https://wa.me/${SITE.contact.whatsappNumber}?text=${encodeURIComponent(whatsappText)}`,
-      );
-      setMessage(
-        error instanceof Error
-          ? error.message
-          : "Ocorreu um erro. Tente novamente ou chame pelo WhatsApp.",
-      );
+      setMessage("O navegador bloqueou a abertura automática. Use o botão abaixo para continuar.");
     }
   }
 
@@ -112,8 +96,8 @@ export default function ServiceRequestForm() {
       aria-labelledby="request-title"
       className="relative overflow-hidden bg-surface-1 px-6 py-24 text-ink sm:px-10 sm:py-32 lg:px-14"
     >
-      <ScrollGear teeth={18} turns={-0.5} className="absolute -bottom-40 -left-40 size-[26rem] text-ink/[0.07]" />
-      <div className="relative mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+      <FridgeScrollVisual className="absolute bottom-0 left-[-7rem] z-0 h-[28rem] w-[16.2rem] text-ink/[0.34] opacity-[0.52] sm:left-[-6rem] sm:h-[34rem] sm:w-[19.6rem] xl:left-[24%]" />
+      <div className="relative z-10 mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
         <div data-reveal>
           <p className="text-xs uppercase tracking-[0.22em] text-brand-orange">
             Vamos conversar
@@ -124,9 +108,7 @@ export default function ServiceRequestForm() {
             aconteceu.
           </h2>
           <p className="mt-6 max-w-sm text-sm leading-6 text-ink/55">
-            Envie os detalhes para a PST. O pedido vai por e-mail quando os dados
-            de envio forem configurados; se preferir, fale direto com o Pablo no
-            WhatsApp.
+            Preencha os dados e vamos abrir uma conversa com o Pablo no WhatsApp, já com as informações do pedido.
           </p>
           <div className="mt-8 flex items-center gap-3 text-sm text-ink/70">
             <span className="grid size-10 place-items-center rounded-full border border-brand-orange/30 bg-brand-orange/10 text-brand-orange">
@@ -206,17 +188,11 @@ export default function ServiceRequestForm() {
             />
           </label>
 
-          <label className="absolute -left-[10000px] h-px w-px overflow-hidden" aria-hidden="true">
-            Não preencha este campo
-            <input name="website" tabIndex={-1} autoComplete="off" />
-          </label>
-
           <button
             type="submit"
-            disabled={state === "sending"}
             className="mt-6 inline-flex min-h-14 w-full items-center justify-center rounded-full bg-brand-orange px-6 text-sm font-semibold text-[#11111a] transition hover:bg-[#ff9638] disabled:cursor-wait disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-orange"
           >
-            {state === "sending" ? "Enviando pedido…" : "Enviar pedido de serviço"}
+            Abrir WhatsApp com meu pedido
           </button>
 
           {message && (
@@ -232,19 +208,19 @@ export default function ServiceRequestForm() {
             </p>
           )}
 
-          {state === "error" && whatsappFallback && (
+          {state === "error" && whatsappLink && (
             <a
-              href={whatsappFallback}
+              href={whatsappLink}
               target="_blank"
               rel="noreferrer"
               className="mt-3 inline-flex min-h-12 w-full items-center justify-center rounded-full border border-emerald-300/30 bg-emerald-400/10 px-6 text-sm font-semibold text-emerald-100 light:border-emerald-600/40 light:text-emerald-800 transition hover:bg-emerald-400/20 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-300"
             >
-              Enviar esses dados pelo WhatsApp
+              Continuar no WhatsApp
             </a>
           )}
 
           <p className="mt-4 text-center text-[10px] leading-5 text-ink/35">
-            Seus dados são usados apenas para responder a este pedido.
+            Ao continuar, seus dados serão compartilhados com o técnico pelo WhatsApp.
           </p>
         </form>
       </div>
