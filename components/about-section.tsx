@@ -17,13 +17,13 @@ export default function AboutSection() {
           <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-ink/10 bg-surface-2">
             {SITE.about.photo ? (
               <Image
-                data-parallax="6"
+                data-parallax="2"
                 src={`${SITE.about.photo}?v=${SITE.about.photoVersion}`}
                 alt={`Foto de ${SITE.about.name}, técnico responsável pela PST Manutenção`}
                 fill
                 sizes="(max-width: 1024px) 90vw, 40vw"
                 className="object-cover"
-                style={{ objectPosition: "100% center", transform: "scale(1.3)" }}
+                style={{ objectPosition: "center 34%", transform: "scale(1.08)" }}
               />
             ) : (
               <div className="absolute inset-0 grid place-items-center bg-[radial-gradient(ellipse_at_50%_30%,rgba(230,120,23,.23),transparent_38%),linear-gradient(145deg,#1a2448,#0a0e20_70%)]">

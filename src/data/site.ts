@@ -107,7 +107,7 @@ export const SITE = {
   },
   about: {
     name: "Pablo Torres",
-    photo: "/images/pablo.jpg",
+    photo: "/images/pablo.jpeg",
     photoVersion: "20261202185426",
     intro:
       "Sou Pablo Torres, técnico em Eletrotécnica e responsável pela PST Manutenção. Meu trabalho é entender o problema, explicar as opções e cuidar do reparo com atenção.",
