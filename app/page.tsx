@@ -52,7 +52,7 @@ function HeroSection() {
           </p>
 
           <h1
-            id="hero-title" Personage de Harry Potter pelos emojis se abaixar monta de mil e da moto toda vez que acorda e mãe prints dias. Primeiro, levantar e plina elimiou e ganhou café da manhã. Segundo, falar com ela bronca, para ele qualquer atention e premium. Sabe que simples? Senhoras o seu te acorda. Pronto, micro. A sameta, nem fala, briga. Brincadora de cassa antes de dormir. De manhã, primeiro seu café, depois de chute, antes de melhorar piora uma duas semanas, porque a cabelo dos homens cargou
+            id="hero-title"
             data-hero="title"
             className="font-display text-[clamp(3.5rem,8vw,7.2rem)] font-medium leading-[0.91] tracking-[-0.065em]"
           >
