@@ -294,7 +294,13 @@ export default function ServicesSection() {
           </div>
         </div>
 
-        <div ref={scrollerRef} className="overflow-x-auto overscroll-x-contain pb-4 [scrollbar-width:thin] [scrollbar-color:rgba(230,120,23,.5)_transparent] lg:overflow-visible">
+        <div
+          ref={scrollerRef}
+          tabIndex={0}
+          role="region"
+          aria-label="Lista de serviços"
+          className="overflow-x-auto overscroll-x-contain pb-4 [scrollbar-width:thin] [scrollbar-color:rgba(230,120,23,.5)_transparent] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-orange lg:overflow-visible"
+        >
           <div ref={trackRef} className="flex w-max gap-4 px-6 py-3 sm:px-10 lg:px-14">
             {SITE.services.map((service, index) => (
               <ServiceCard
@@ -307,7 +313,7 @@ export default function ServicesSection() {
           </div>
         </div>
 
-        <div className="mx-auto mt-7 flex max-w-7xl items-center justify-between px-6 text-[10px] uppercase tracking-[0.2em] text-ink/35 sm:px-10 lg:px-14">
+        <div className="mx-auto mt-7 flex max-w-7xl items-center justify-between px-6 text-[10px] uppercase tracking-[0.2em] text-ink/60 sm:px-10 lg:px-14">
           <span className="lg:hidden">Deslize para explorar</span>
           <span className="hidden lg:block">Role para percorrer os serviços →</span>
         </div>

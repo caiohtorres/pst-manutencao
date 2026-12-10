@@ -32,7 +32,7 @@ export default function SiteFooter() {
         aria-label="Serviços em Lavras"
         className="relative mx-auto max-w-7xl border-b border-ink/10 py-6 text-xs text-ink/45"
       >
-        <p className="mb-3 text-[10px] uppercase tracking-[0.2em] text-ink/35">
+        <p className="mb-3 text-[10px] uppercase tracking-[0.2em] text-ink/60">
           Serviços em Lavras, MG
         </p>
         <ul className="flex flex-wrap gap-x-5 gap-y-2">
@@ -47,7 +47,7 @@ export default function SiteFooter() {
           ))}
         </ul>
       </nav>
-      <div className="relative mx-auto flex max-w-7xl flex-col justify-between gap-3 pt-5 text-[10px] text-ink/30 sm:flex-row">
+      <div className="relative mx-auto flex max-w-7xl flex-col justify-between gap-3 pt-5 text-[10px] text-ink/60 sm:flex-row">
         <span>© PST Manutenção e Refrigeração</span>
         <span>Atendimento direto com Pablo Torres</span>
       </div>
@@ -68,6 +68,7 @@ export default function SiteFooter() {
           href={SITE.credit.instagram}
           target="_blank"
           rel="noreferrer"
+          aria-label={`Instagram da ${SITE.credit.name}`}
           className="transition-colors hover:text-brand-orange"
         >
           Instagram
@@ -77,6 +78,7 @@ export default function SiteFooter() {
           href={SITE.credit.whatsapp}
           target="_blank"
           rel="noreferrer"
+          aria-label={`WhatsApp da ${SITE.credit.name}`}
           className="transition-colors hover:text-brand-orange"
         >
           WhatsApp

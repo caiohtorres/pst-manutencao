@@ -67,7 +67,7 @@ export default function AboutSection() {
           </p>
 
           <div className="mt-8 border-l border-brand-orange/50 pl-5">
-            <p className="text-xs uppercase tracking-[0.18em] text-ink/40">
+            <p className="text-xs uppercase tracking-[0.18em] text-ink/60">
               Formação e atendimento
             </p>
             <ul className="mt-4 space-y-3">

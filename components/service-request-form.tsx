@@ -219,7 +219,7 @@ export default function ServiceRequestForm() {
             </a>
           )}
 
-          <p className="mt-4 text-center text-[10px] leading-5 text-ink/35">
+          <p className="mt-4 text-center text-[10px] leading-5 text-ink/60">
             Ao continuar, seus dados serão compartilhados com o técnico pelo WhatsApp.
           </p>
         </form>

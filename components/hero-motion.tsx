@@ -29,10 +29,14 @@ export default function HeroMotion() {
         return;
       }
 
+      // aria "none": o slogan é um <p>, e aria-label não é permitido em
+      // parágrafos. Como só dividimos em linhas (palavras inteiras), leitores
+      // de tela e agentes de IA continuam lendo o texto normalmente.
       const split = SplitText.create(title, {
         type: "lines",
         mask: "lines",
         linesClass: "split-line",
+        aria: "none",
       });
 
       gsap.set([...parts, visual].filter(Boolean), { autoAlpha: 0 });

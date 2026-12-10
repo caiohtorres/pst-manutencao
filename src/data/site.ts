@@ -23,6 +23,8 @@ export const SITE = {
     phoneE164: "+5535998114760",
     city: "Lavras",
     state: "MG",
+    // Mesma área de cobertura cadastrada no Perfil da Empresa no Google.
+    serviceArea: ["Lavras", "Ijaci", "Ribeirão Vermelho"],
   },
   hero: {
     eyebrow: "Assistência técnica em Lavras, MG",

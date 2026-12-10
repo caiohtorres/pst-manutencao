@@ -11,14 +11,14 @@ export default function StructuredData() {
   const businessId = `${SITE.url}/#empresa`;
   const websiteId = `${SITE.url}/#site`;
 
-  const lavras = {
+  const areaServed = SITE.contact.serviceArea.map((city) => ({
     "@type": "City",
-    name: "Lavras",
+    name: city,
     containedInPlace: {
       "@type": "State",
       name: "Minas Gerais",
     },
-  };
+  }));
 
   const data = {
     "@context": "https://schema.org",
@@ -51,7 +51,7 @@ export default function StructuredData() {
           addressRegion: SITE.contact.state,
           addressCountry: "BR",
         },
-        areaServed: lavras,
+        areaServed,
         sameAs: [SITE.instagram],
         employee: {
           "@type": "Person",
@@ -71,7 +71,7 @@ export default function StructuredData() {
                   ? service.title
                   : `Conserto de ${service.title.toLowerCase()}`,
               description: service.description,
-              areaServed: lavras,
+              areaServed,
             },
           })),
         },
