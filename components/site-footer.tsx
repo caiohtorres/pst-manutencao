@@ -29,6 +29,37 @@ export default function SiteFooter() {
         <span>© PST Manutenção e Refrigeração</span>
         <span>Atendimento direto com Pablo Torres</span>
       </div>
+      <div className="relative mx-auto mt-4 flex max-w-7xl flex-wrap items-center gap-x-2 gap-y-1 text-[10px] text-ink/20">
+        <span>
+          Feito por{" "}
+          <a
+            href={SITE.credit.site}
+            target="_blank"
+            rel="noreferrer"
+            className="transition-colors hover:text-brand-orange"
+          >
+            {SITE.credit.name}
+          </a>
+        </span>
+        <span aria-hidden="true">·</span>
+        <a
+          href={SITE.credit.instagram}
+          target="_blank"
+          rel="noreferrer"
+          className="transition-colors hover:text-brand-orange"
+        >
+          Instagram
+        </a>
+        <span aria-hidden="true">·</span>
+        <a
+          href={SITE.credit.whatsapp}
+          target="_blank"
+          rel="noreferrer"
+          className="transition-colors hover:text-brand-orange"
+        >
+          WhatsApp
+        </a>
+      </div>
     </footer>
   );
 }

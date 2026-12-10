@@ -1,6 +1,13 @@
 export const SITE = {
   brand: "PST Manutenção e Refrigeração",
   instagram: "https://www.instagram.com/pstmanutencao/",
+  credit: {
+    name: "Auge Creative",
+    site: "https://augecreativeagencia.com.br",
+    instagram: "https://www.instagram.com/augecreative.agc/",
+    whatsapp:
+      "https://wa.me/5535998106530?text=Ol%C3%A1!%20Vi%20o%20site%20da%20PST%20Manuten%C3%A7%C3%A3o%20e%20quero%20falar%20com%20a%20Auge%20Creative.",
+  },
   contact: {
     whatsappNumber: "5535998114760",
     city: "Lavras",
@@ -120,7 +127,7 @@ export const SITE = {
     ],
     trust: [
       "Conversa direto com o técnico",
-      "Orçamento sem compromisso",
+      "Orçamento claro antes do serviço",
       "Atendimento em Lavras/MG",
     ],
     stats: [
