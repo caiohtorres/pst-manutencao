@@ -3,6 +3,7 @@ import { Manrope, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { MotionProvider } from "@/components/motion-provider";
 import { themeInitScript } from "@/lib/theme";
+import { SITE } from "@/src/data/site";
 
 const manrope = Manrope({
   subsets: ["latin"],
@@ -16,12 +17,33 @@ const spaceGrotesk = Space_Grotesk({
   variable: "--font-heading",
 });
 
+// O favicon (app/icon.png), o ícone da Apple (app/apple-icon.png) e a imagem
+// de compartilhamento (app/opengraph-image.png) são detectados pelo Next.js.
 export const metadata: Metadata = {
-  title: "Conserto de máquina de lavar em Lavras MG | PST Manutenção e Refrigeração",
-  description:
-    "Conserto de máquina de lavar em Lavras MG, tanquinho, micro-ondas, geladeira, freezer e purificador de água. Atendimento com Pablo Torres, técnico em Eletrotécnica.",
-  icons: {
-    icon: "/images/icone-pag.png",
+  metadataBase: new URL(SITE.url),
+  title: SITE.seo.title,
+  description: SITE.seo.description,
+  applicationName: SITE.shortName,
+  authors: [{ name: SITE.about.name }],
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+  openGraph: {
+    type: "website",
+    locale: "pt_BR",
+    url: "/",
+    siteName: SITE.shortName,
+    title: SITE.seo.title,
+    description: SITE.seo.description,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE.seo.title,
+    description: SITE.seo.description,
   },
 };
 

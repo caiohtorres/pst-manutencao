@@ -1,6 +1,15 @@
 export const SITE = {
   brand: "PST Manutenção e Refrigeração",
+  shortName: "PST Manutenção",
+  url: "https://pstmanutencao.com.br",
   instagram: "https://www.instagram.com/pstmanutencao/",
+  seo: {
+    title: "Conserto de máquina de lavar em Lavras MG | PST Manutenção e Refrigeração",
+    description:
+      "Conserto de máquina de lavar, tanquinho, geladeira, freezer, micro-ondas e purificador de água em Lavras, MG, e higienização de lavadoras. Atendimento direto com Pablo Torres, técnico em Eletrotécnica.",
+    // Lançamento do domínio próprio. Atualize quando o conteúdo principal mudar.
+    lastModified: "2026-12-10T19:30:00-03:00",
+  },
   credit: {
     name: "Auge Creative",
     site: "https://augecreativeagencia.com.br",
@@ -10,6 +19,8 @@ export const SITE = {
   },
   contact: {
     whatsappNumber: "5535998114760",
+    phoneDisplay: "(35) 99811-4760",
+    phoneE164: "+5535998114760",
     city: "Lavras",
     state: "MG",
   },

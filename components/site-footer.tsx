@@ -17,6 +17,9 @@ export default function SiteFooter() {
           <p className="mt-4 text-xs text-ink/45">Manutenção e refrigeração · Lavras, MG</p>
         </div>
         <div className="flex flex-wrap gap-x-6 gap-y-3 text-xs text-ink/55">
+          <a href={`tel:${SITE.contact.phoneE164}`} className="hover:text-brand-orange">
+            {SITE.contact.phoneDisplay}
+          </a>
           <a href={whatsappLink} target="_blank" rel="noreferrer" className="hover:text-brand-orange">
             WhatsApp
           </a>
@@ -25,6 +28,25 @@ export default function SiteFooter() {
           </a>
         </div>
       </div>
+      <nav
+        aria-label="Serviços em Lavras"
+        className="relative mx-auto max-w-7xl border-b border-ink/10 py-6 text-xs text-ink/45"
+      >
+        <p className="mb-3 text-[10px] uppercase tracking-[0.2em] text-ink/35">
+          Serviços em Lavras, MG
+        </p>
+        <ul className="flex flex-wrap gap-x-5 gap-y-2">
+          {SITE.services.map((service) => (
+            <li key={service.id}>
+              <a href="#servicos" className="hover:text-brand-orange">
+                {service.id === "higienizacao"
+                  ? service.title
+                  : `Conserto de ${service.title.toLowerCase()}`}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
       <div className="relative mx-auto flex max-w-7xl flex-col justify-between gap-3 pt-5 text-[10px] text-ink/30 sm:flex-row">
         <span>© PST Manutenção e Refrigeração</span>
         <span>Atendimento direto com Pablo Torres</span>

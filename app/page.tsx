@@ -10,6 +10,7 @@ import ServiceRequestForm from "@/components/service-request-form";
 import ServicesSection from "@/components/services-section";
 import SiteFooter from "@/components/site-footer";
 import SiteHeader from "@/components/site-header";
+import StructuredData from "@/components/structured-data";
 import WhatsAppFloat from "@/components/whatsapp-float";
 import WorkSection from "@/components/work-section";
 import { createWhatsAppLink } from "@/lib/contact";
@@ -42,17 +43,21 @@ function HeroSection() {
 
       <div className="mx-auto grid min-h-[calc(100svh-10rem)] max-w-7xl items-center gap-4 lg:grid-cols-[1.03fr_0.97fr]">
         <div className="relative z-10 max-w-2xl">
-          <p data-hero="eyebrow" className="mb-5 flex items-center gap-3 text-xs uppercase tracking-[0.24em] text-ink/55">
-            <span className="h-px w-9 bg-brand-orange" />
+          {/* O título principal (h1) diz o que é e onde atende; a frase grande abaixo é o slogan. */}
+          <h1
+            id="hero-title"
+            data-hero="eyebrow"
+            className="mb-5 flex items-center gap-3 text-xs font-normal uppercase tracking-[0.24em] text-ink/55"
+          >
+            <span aria-hidden="true" className="h-px w-9 bg-brand-orange" />
             {SITE.hero.eyebrow}
-          </p>
+          </h1>
 
           <p data-hero="kicker" className="mb-5 text-sm text-ink/60 sm:text-base">
             Cuidado para sua <RotatingAppliance />
           </p>
 
-          <h1
-            id="hero-title"
+          <p
             data-hero="title"
             className="font-display text-[clamp(3.5rem,8vw,7.2rem)] font-medium leading-[0.91] tracking-[-0.065em]"
           >
@@ -65,7 +70,7 @@ function HeroSection() {
                 {index < SITE.hero.headlineLines.length - 1 && <br />}
               </span>
             ))}
-          </h1>
+          </p>
 
           <p data-hero="text" className="mt-7 max-w-lg text-base leading-7 text-ink/65 sm:text-lg">
             {SITE.hero.description}
@@ -117,6 +122,7 @@ function HeroSection() {
 export default function Home() {
   return (
     <>
+      <StructuredData />
       <SiteHeader />
       <ScrollReveal>
         <main>

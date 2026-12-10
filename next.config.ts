@@ -20,6 +20,18 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  // Endereço principal: https://pstmanutencao.com.br (sem www).
+  // Redirecionamento permanente (308) evita duas cópias do site no Google.
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.pstmanutencao.com.br" }],
+        destination: "https://pstmanutencao.com.br/:path*",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;
